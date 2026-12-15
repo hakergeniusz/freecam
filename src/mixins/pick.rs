@@ -10,7 +10,7 @@
 // Copyright (c) 2026 hakergeniusz. MIT.
 fn freecam_pick(game: &crate::game::Game<'_>) -> core::ops::ControlFlow<Option<Hit>> {
     fn on(game: &crate::game::Game<'_>) -> bool {
-        game.stored_setting(freecam::ID, "enabled")
+        game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
     if !on(game) || game.tick_hit.get().is_some() {

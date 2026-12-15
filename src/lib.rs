@@ -24,7 +24,7 @@ use std::time::{Duration, Instant};
 
 /// The mod's id: its settings folder and its keys' lines.
 pub const ID: &str = "freecam";
-pub const VERSION: &str = "0.3.1";
+pub const VERSION: &str = "0.4.0";
 pub const DESCRIPTION: &str =
     "Control your camera separately from your player. Ported from the Freecam mod.";
 /// The mod's keys. The reset key is unbound by default, as the original's
@@ -2157,6 +2157,10 @@ impl mod_api::Hooks for Mod {
         );
     }
 
-    fn client_tick_pre(&self, _: &mut dyn mod_api::ClientHost, _: &mut mod_api::ClientTickPreEvent) {
+    fn client_tick_pre(
+        &self,
+        _: &mut dyn mod_api::ClientHost,
+        _: &mut mod_api::ClientTickPreEvent,
+    ) {
     }
 }

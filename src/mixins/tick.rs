@@ -41,7 +41,7 @@ fn freecam_tick(game: &mut crate::game::Game<'_>) {
         game: &'a crate::game::Game<'a>,
     ) -> impl Fn(&str) -> Option<String> + 'a {
         move |key| {
-            let raw = game.stored_setting(freecam::ID, key)?;
+            let raw = game.setting(freecam::ID, key)?;
             Some(match key {
                 "flight_mode" => indexed(&raw, &["default", "creative"]),
                 "perspective" => indexed(
@@ -60,7 +60,7 @@ fn freecam_tick(game: &mut crate::game::Game<'_>) {
     // Whether the mod is on: a missing setting means on; only `false` turns
     // it off (fly's rule).
     fn on(game: &crate::game::Game<'_>) -> bool {
-        game.stored_setting(freecam::ID, "enabled")
+        game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
     // The player snapshot the brain's key() starts a camera from.

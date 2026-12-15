@@ -51,33 +51,44 @@ Settings are stored per install through Horizon's mod settings.
 
 ## Install
 
-The `.hnmod` is source-only: Horizon's launcher compiles it against the
-pinned Horizon revision on install.
+Freecam needs a Horizon Nightly, not the stable release: it is a native
+`.hmod` pinned to one Nightly build (`[native] horizon` in
+`horizon-mod.toml`), and the launcher builds it against that build's
+signed SDK. Install `freecam-0.4.0.hmod` from the release page through
+the launcher's mod browser, or build it yourself:
 
 ```sh
-python3 tools/package.py   # writes target/freecam-0.2.0.hnmod
+cargo horizon-mod build    # writes target/horizon-mod/freecam.hmod
 ```
+
+**Multiplayer:** some servers disallow freecam-style camera movement.
+Check the server's rules first. While detached your player stays where it
+was; with Interaction `Off` (the default) it cannot dig or place.
 
 ## Development
 
-The mod's logic lives in `mixins/freecam/runtime.rs` — pure standard
-library, no game types — which doubles as this repository's tested library
-and as the module Horizon injects into the game. The other files in
-`mixins/freecam/` are small helpers that bridge the game to it; they are
-injected into the game's sources by [horizon-mixins](https://github.com/horizon-rust/horizon-mixins)
-and compile only there.
+The mod's logic lives in `src/lib.rs` — the brain: state machine, movement,
+settings and messages, with no game types — which doubles as this
+repository's tested library (`cargo test`) and as the crate the helpers
+reach as `freecam::`. The files in `src/mixins/` are small helpers that
+bridge the game to it; each holds one function, injected into the game at
+the point its `[[native.mixin]]` row in `horizon-mod.toml` names, by
+[horizon-mixins](https://github.com/horizon-rust/horizon-mixins), where it
+compiles inside the game's own module.
 
 ```sh
-python3 tools/test.py                                # fmt, clippy, the runtime's tests
-HORIZON_MIXINS=…/horizon-mixins python3 tools/horizon.py stage --horizon …/horizon
-HORIZON_MIXINS=…/horizon-mixins python3 tools/horizon.py check --horizon …/horizon
-HORIZON_MIXINS=…/horizon-mixins python3 tools/horizon.py test  --horizon …/horizon
+cargo test                                          # the brain's tests
+cargo horizon-mod build                             # pack target/horizon-mod/freecam.hmod
+cargo horizon-mod check target/horizon-mod/freecam.hmod
 ```
 
-`compatibility.json` pins the Horizon revision and the hashes of the five
-patched sources (`game.rs`, `game/debug_lines.rs`, `game/native_hooks.rs`,
-`game/perspective.rs`, `motion.rs`); a Horizon change there needs the pins
-re-checked.
+`horizon-mod.toml` pins the exact Horizon and horizon-mixins revisions
+the helpers were written against (`[native] horizon` / `mixins`). After
+moving the pin, re-check every target in the new source: function
+signatures drift (0.4.0 at `7ec3f5b4` reads settings through
+`Game::setting`, where 0.3.x used the then-wider `stored_setting`), and
+`horizon-mixins plan` against a pristine checkout of the pinned Horizon
+names any target that no longer resolves.
 
 ## Ported from the original
 

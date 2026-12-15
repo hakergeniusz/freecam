@@ -4,7 +4,7 @@
 // Copyright (c) 2026 hakergeniusz. MIT.
 fn freecam_hud(game: &crate::game::Game<'_>, layer: &str, batch: &mut HudBatch) {
     fn on(game: &crate::game::Game<'_>) -> bool {
-        game.stored_setting(freecam::ID, "enabled")
+        game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
     if layer != "minecraft:crosshair" || !on(game) {

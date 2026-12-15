@@ -11,7 +11,7 @@ fn freecam_mapped(
     repeat: bool,
 ) -> core::ops::ControlFlow<Result<()>> {
     fn on(game: &crate::game::Game<'_>) -> bool {
-        game.stored_setting(freecam::ID, "enabled")
+        game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
     if !pressed || repeat || !on(game) || !game.playing() {

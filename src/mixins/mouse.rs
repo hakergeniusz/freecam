@@ -14,7 +14,7 @@ fn freecam_mouse(
     source: horizon_client::held::Source,
 ) -> core::ops::ControlFlow<Result<()>> {
     fn on(game: &crate::game::Game<'_>) -> bool {
-        game.stored_setting(freecam::ID, "enabled")
+        game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
     let _ = button;

@@ -54,7 +54,7 @@ Settings are stored per install through Horizon's mod settings.
 Freecam needs a Horizon Nightly, not the stable release: it is a native
 `.hmod` pinned to one Nightly build (`[native] horizon` in
 `horizon-mod.toml`), and the launcher builds it against that build's
-signed SDK. Install `freecam-0.4.0.hmod` from the release page through
+signed SDK. Install `freecam-0.4.1.hmod` from the release page through
 the launcher's mod browser, or build it yourself:
 
 ```sh

@@ -11,7 +11,7 @@ fn freecam_camera(
     if !on(game) {
         return core::ops::ControlFlow::Continue(());
     }
-    match freecam::view() {
+    match freecam::smooth_view() {
         Some(([x, y, z], yaw, pitch)) => {
             core::ops::ControlFlow::Break(Some((glam::DVec3::new(x, y, z), yaw, pitch)))
         }

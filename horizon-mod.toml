@@ -9,9 +9,9 @@ side = "client"
 capabilities = ["registries"]
 
 [native]
-game = "26.3"
-horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+game = "26.4.1"
+horizon = "a397caeaceaf33013856fcc42e439022effa5edb"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Every tick, on every Game: the mod's two keys poll through their
 # registered mappings' held state (the window's physical keys stand where
@@ -45,7 +45,7 @@ bindings = [
 # held — presses only, since a release must reach the game's bookkeeping.
 [[native.mixin]]
 id = "mapped"
-target = "horizon_client::game::play_input::Game<'_>::mapped_key"
+target = "horizon_client::game::play_input::Game<'_>::dispatch_mapped_key"
 kind = "HEAD"
 cancellable = true
 helper = "src/mixins/mapped.rs"

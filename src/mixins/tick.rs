@@ -194,7 +194,20 @@ fn freecam_tick(game: &mut crate::game::Game<'_>) {
     // the &mut game is; the getter's borrow ends with the call.
     let playing = game.playing();
     let snapshot = player(game);
-    for (name, pressed) in events(game) {
+    let mut edges = events(game);
+    // A press and release within one tick leaves no held state to see, only a click.
+    let mut tapped = false;
+    while game.consume_click(freecam::ID, freecam::TOGGLE) {
+        tapped = true;
+    }
+    if tapped
+        && !game.is_down(freecam::ID, freecam::TOGGLE)
+        && !edges.iter().any(|(name, _)| *name == freecam::DEFAULT_TOGGLE_KEY)
+    {
+        edges.push((freecam::DEFAULT_TOGGLE_KEY, true));
+        edges.push((freecam::DEFAULT_TOGGLE_KEY, false));
+    }
+    for (name, pressed) in edges {
         let command = freecam::key(
             playing,
             name,

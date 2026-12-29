@@ -9,7 +9,7 @@ fn freecam_mapped(
     key: winit::keyboard::KeyCode,
     pressed: bool,
     repeat: bool,
-) -> core::ops::ControlFlow<Result<()>> {
+) -> core::ops::ControlFlow<Result<bool>> {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
@@ -21,7 +21,7 @@ fn freecam_mapped(
         return core::ops::ControlFlow::Continue(());
     };
     if freecam::swallows(name) {
-        core::ops::ControlFlow::Break(Ok(()))
+        core::ops::ControlFlow::Break(Ok(false))
     } else {
         core::ops::ControlFlow::Continue(())
     }

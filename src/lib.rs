@@ -416,6 +416,9 @@ struct State {
     /// The tripod slots' saved cameras, 1..=9.
     saved: HashMap<u8, Cam>,
     cam: Cam,
+    /// Where the camera was before its last tick of flight, and when that tick ran:
+    /// the frames between two ticks glide from there ([`smooth_view`]).
+    from: ([f64; 3], Option<Instant>),
     held: Held,
     /// The toggle key held: digits become tripod slots while it is. Kept
     /// apart from `held` so the exits' key clearings never lose a combo
@@ -450,6 +453,7 @@ impl Default for State {
                 yaw: 0.0,
                 pitch: 0.0,
             },
+            from: ([0.0; 3], None),
             held: Held::default(),
             combo_toggle: false,
             combo_reset: false,
@@ -685,6 +689,20 @@ pub fn view() -> Option<([f64; 3], f32, f32)> {
     STATE.with_borrow(|s| (s.active != Active::None).then_some((s.cam.pos, s.cam.yaw, s.cam.pitch)))
 }
 
+/// [`view`] as a frame draws it: gliding over the tick from where the last one began, so the
+/// flight is as smooth as the frame rate.
+pub fn smooth_view() -> Option<([f64; 3], f32, f32)> {
+    let (to, yaw, pitch) = view()?;
+    let (from, at) = STATE.with_borrow(|s| s.from);
+    let since = at.map_or(TICK_DURATION, |at| at.elapsed());
+    Some((glide(from, to, since), yaw, pitch))
+}
+
+fn glide(from: [f64; 3], to: [f64; 3], since: Duration) -> [f64; 3] {
+    let t = (since.as_secs_f64() / TICK_DURATION.as_secs_f64()).min(1.0);
+    std::array::from_fn(|i| from[i] + (to[i] - from[i]) * t)
+}
+
 /// The ray interactions aim along when they come from the camera: the
 /// camera's, but only while a click of the player's own is down — the rest
 /// of the time the game keeps its own targeting from the player's eyes,
@@ -753,6 +771,7 @@ pub fn frame(elapsed: Duration, playing: bool) {
         if s.active == Active::None {
             return;
         }
+        s.from = (s.cam.pos, Some(Instant::now()));
         // A screen opened: the keys it cleared would otherwise fly the
         // camera on re-focus until their next release.
         if !playing {
@@ -1022,6 +1041,14 @@ mod tests {
 
     fn reset() {
         STATE.with_borrow_mut(|s| *s = State::default());
+    }
+
+    #[test]
+    fn the_flight_glides_between_ticks() {
+        let to = [1.0, 2.0, -4.0];
+        assert_eq!(glide([0.0; 3], to, Duration::ZERO), [0.0; 3]);
+        assert_eq!(glide([0.0; 3], to, Duration::from_millis(25)), [0.5, 1.0, -2.0]);
+        assert_eq!(glide([0.0; 3], to, Duration::from_secs(1)), to);
     }
 
     #[test]

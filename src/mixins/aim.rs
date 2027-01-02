@@ -2,7 +2,7 @@
 // detached and the interaction asks for it, the game's own otherwise. The
 // pick helper carries the same ray's reach past the player's own, so the
 // whole interaction pipeline acts on what this ray hits.
-// Copyright (c) 2027 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_aim(
     game: &crate::game::Game<'_>,
 ) -> core::ops::ControlFlow<Option<([f64; 3], [f64; 3])>> {

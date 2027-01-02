@@ -1,6 +1,6 @@
 // The player's view turned: the freecam's turn while it holds the camera,
 // the player's own otherwise.
-// Copyright (c) 2027 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_turn(game: &crate::game::Game<'_>, xo: f64, yo: f64) -> core::ops::ControlFlow<()> {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")

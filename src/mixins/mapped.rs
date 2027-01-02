@@ -3,7 +3,7 @@
 // only, since a release must reach the game's own bookkeeping. The same
 // keys feed the brain's held state through the tick's polling; this break
 // keeps the game from walking the player with them.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2027 hakergeniusz. MIT.
 fn freecam_mapped(
     game: &mut crate::game::Game<'_>,
     key: winit::keyboard::KeyCode,

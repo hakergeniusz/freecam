@@ -1,6 +1,6 @@
 // The view the frame renders from: the freecam's while it holds the camera,
 // the game's own otherwise.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2027 hakergeniusz. MIT.
 fn freecam_camera(
     game: &crate::game::Game<'_>,
 ) -> core::ops::ControlFlow<Option<(glam::DVec3, f32, f32)>> {

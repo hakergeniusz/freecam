@@ -1,7 +1,7 @@
 // The toast on screen: the last message, centered above the hotbar in a
 // box, as the original's notification overlay did. The HUD hook runs the
 // vanilla layers' post-draw; the crosshair's is the one above the hotbar.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2027 hakergeniusz. MIT.
 fn freecam_hud(game: &crate::game::Game<'_>, layer: &str, batch: &mut HudBatch) {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")

@@ -1,6 +1,6 @@
 // The perspective key: taken while the freecam holds the camera, so F5
 // cannot disturb the detached view.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2027 hakergeniusz. MIT.
 fn freecam_cycle(game: &crate::game::Game<'_>) -> core::ops::ControlFlow<()> {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")

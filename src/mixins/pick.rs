@@ -7,7 +7,7 @@
 // reach; the attempt is the point. The tick's own cached target (set once
 // a tick before the clicks run, so a creative break does not move the use
 // that follows it) and every other pick stay the game's own.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2027 hakergeniusz. MIT.
 fn freecam_pick(game: &crate::game::Game<'_>) -> core::ops::ControlFlow<Option<Hit>> {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")

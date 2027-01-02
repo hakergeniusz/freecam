@@ -28,7 +28,7 @@ bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
 ]
 
-# The toast, centered above the hotbar (the crosshair layer's post-draw).
+# The toast, centered above the hotbar (the action bar layer's post-draw).
 [[native.mixin]]
 id = "hud"
 target = "horizon_client::game::native_hooks::base::Game<'_>::native_gui_layer_post"
@@ -77,7 +77,7 @@ kind = "HEAD"
 cancellable = true
 helper = "src/mixins/camera.rs"
 bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
 ]
 
 # The player's own body hides with the camera, when the setting asks.

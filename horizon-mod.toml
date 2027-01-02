@@ -10,7 +10,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.4.1"
-horizon = "a397caeaceaf33013856fcc42e439022effa5edb"
+horizon = "0632bb989214233e82dcd837950a521c15d97d02"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Every tick, on every Game: the mod's two keys poll through their
@@ -28,7 +28,7 @@ bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
 ]
 
-# The toast, centered above the hotbar (the crosshair layer's post-draw).
+# The toast, centered above the hotbar (the action bar layer's post-draw).
 [[native.mixin]]
 id = "hud"
 target = "horizon_client::game::native_hooks::base::Game<'_>::native_gui_layer_post"
@@ -77,7 +77,7 @@ kind = "HEAD"
 cancellable = true
 helper = "src/mixins/camera.rs"
 bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
 ]
 
 # The player's own body hides with the camera, when the setting asks.
@@ -106,7 +106,7 @@ bindings = [
 # interaction setting asks.
 [[native.mixin]]
 id = "aim"
-target = "horizon_client::game::Game<'_>::aim"
+target = "horizon_client::game::game_raycast::Game<'_>::aim"
 kind = "HEAD"
 cancellable = true
 helper = "src/mixins/aim.rs"
@@ -119,7 +119,7 @@ bindings = [
 # mining, placing and picking pipeline follows the camera's target.
 [[native.mixin]]
 id = "pick"
-target = "horizon_client::game::Game<'_>::pick"
+target = "horizon_client::game::game_raycast::Game<'_>::pick"
 kind = "HEAD"
 cancellable = true
 helper = "src/mixins/pick.rs"

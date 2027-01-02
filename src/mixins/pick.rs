@@ -13,7 +13,11 @@ fn freecam_pick(game: &crate::game::Game<'_>) -> core::ops::ControlFlow<Option<H
         game.setting(freecam::ID, "enabled")
             .is_none_or(|value| value.trim() != "false")
     }
-    if !on(game) || game.tick_hit.get().is_some() {
+    let fixed = matches!(
+        game.crosshair.block.get(),
+        crate::game::client_targeting::Pick::Fixed(_)
+    );
+    if !on(game) || fixed {
         return core::ops::ControlFlow::Continue(());
     }
     match freecam::aim() {

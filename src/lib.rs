@@ -935,6 +935,19 @@ pub fn hides_player() -> bool {
     STATE.with_borrow(|s| s.active != Active::None && s.settings.is_some_and(|st| !st.show_player))
 }
 
+/// How far past the player's box a camera still counts as inside the body:
+/// the arms and the hat layer reach out of it.
+pub const BODY_MARGIN: f64 = 0.3;
+
+/// Whether a camera at `cam` is inside the player's body, whose inner faces
+/// would fill the view. The camera starts there (the Inside perspective).
+pub fn inside_body(cam: [f64; 3], feet: [f64; 3], width: f64, height: f64) -> bool {
+    let side = width / 2.0 + BODY_MARGIN;
+    (cam[0] - feet[0]).abs() < side
+        && (cam[2] - feet[2]).abs() < side
+        && (-BODY_MARGIN..height + BODY_MARGIN).contains(&(cam[1] - feet[1]))
+}
+
 /// The player's clicks do nothing while the freecam is active and the
 /// interaction is Off (the default): the helper eats them.
 pub fn blocks_interaction() -> bool {
@@ -1936,6 +1949,16 @@ mod tests {
             ..Settings::default()
         });
         assert!(hides_player());
+    }
+
+    #[test]
+    fn the_body_hides_from_a_camera_inside_it() {
+        let feet = [10.0, 64.0, -5.0];
+        let inside = |cam| inside_body(cam, feet, 0.6, 1.8);
+        assert!(inside([10.0, 65.62, -5.0]), "the eye, where it starts");
+        assert!(inside([10.0, 65.62, -4.6]), "the first person start");
+        assert!(!inside([10.0, 65.62, -6.0]), "one tick of flight away");
+        assert!(!inside([10.0, 67.0, -5.0]), "above the head");
     }
 
     #[test]

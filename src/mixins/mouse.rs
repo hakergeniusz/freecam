@@ -6,7 +6,7 @@
 // nor places from a distance). The agent source's clicks — horizon-ctl, a
 // script, a driving bot's — count for nothing and are never eaten, so
 // whoever drives the player clicks with the player's own targeting.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_mouse(
     game: &mut crate::game::Game<'_>,
     button: winit::event::MouseButton,

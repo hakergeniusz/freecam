@@ -12,7 +12,7 @@
 // The gate is this thread's, set by its own game tick a moment before
 // this runs; the integrated server's Game keeps its own, its freecam
 // never flew, and its physics are nobody's freeze to stop.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_freeze(game: &mut crate::game::Game<'_>) -> core::ops::ControlFlow<Result<()>> {
     // The playing gate and the keys the body tick builds its sim's input
     // from, kept in step with that tick's own expressions.

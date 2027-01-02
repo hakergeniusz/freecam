@@ -15,7 +15,7 @@
 //
 // The gate is this thread's, so the integrated server's own Game — whose
 // freecam never flew — writes its own and cannot clear this one.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_tick(game: &mut crate::game::Game<'_>) {
     // The player's view kind comes back where it was.
     fn restore_camera(game: &mut crate::game::Game<'_>) {

@@ -2,7 +2,7 @@
 // box, as the original's notification overlay did. The HUD hook runs the
 // vanilla layers' post-draw; the action bar's shares this spot and, unlike
 // the crosshair's, draws while the camera is detached.
-// Copyright (c) 2026 hakergeniusz. MIT.
+// Copyright (c) 2026-latest hakergeniusz. MIT.
 fn freecam_hud(game: &crate::game::Game<'_>, layer: &str, batch: &mut HudBatch) {
     fn on(game: &crate::game::Game<'_>) -> bool {
         game.setting(freecam::ID, "enabled")
